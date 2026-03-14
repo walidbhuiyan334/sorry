@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ক্ষমা প্রার্থনা</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            /* Premium Dark Background */
+            background-color: #0f0c29;
+            background-image: radial-gradient(circle at 50% 0%, #30142b 0%, #0f0c29 70%, #000000 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(30, 20, 35, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* Image Section */
+        .image-section {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .apology-image {
+            max-width: 250px; /* Controlled size for premium look */
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(255, 77, 109, 0.3);
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            object-fit: cover;
+            aspect-ratio: 1/1;
+        }
+
+        .apology-image:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 15px 50px rgba(255, 77, 109, 0.5);
+        }
+
+        .image-caption {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #ffb3c6;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 10px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Mac Style Code Section */
+        .code-section {
+            background: #1e1e1e;
+            border-radius: 16px;
+            margin: 30px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .code-header {
+            background: #2d2d2d;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #111;
+        }
+
+        .mac-dots {
+            display: flex;
+            gap: 8px;
+            margin-right: 15px;
+        }
+
+        .mac-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .mac-dots .red { background: #ff5f56; }
+        .mac-dots .yellow { background: #ffbd2e; }
+        .mac-dots .green { background: #27c93f; }
+
+        .code-title {
+            color: #888;
+            font-size: 0.9em;
+            font-family: 'Fira Code', monospace;
+            margin-left: auto;
+            margin-right: auto;
+            padding-right: 40px; /* Offset for center alignment */
+        }
+
+        pre {
+            padding: 25px;
+            font-family: 'Fira Code', monospace;
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: #e6e6e6;
+            overflow-x: auto;
+        }
+
+        /* IDE Syntax Highlighting */
+        .keyword { color: #c678dd; } /* Purple */
+        .function { color: #61afef; } /* Blue */
+        .string { color: #98c379; } /* Green */
+        .type { color: #e5c07b; } /* Yellow */
+        .number { color: #d19a66; } /* Orange */
+
+        /* Premium Run Button */
+        .run-btn {
+            background: linear-gradient(135deg, #ff4d6d 0%, #c9184a 100%);
+            border: none;
+            color: white;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 1.5em;
+            font-weight: 600;
+            padding: 16px 40px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 10px 0 25px;
+            width: 100%;
+            box-shadow: 0 10px 20px rgba(201, 24, 74, 0.3), inset 0 1px 0 rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .run-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(201, 24, 74, 0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+            background: linear-gradient(135deg, #ff5c77 0%, #d81b50 100%);
+        }
+
+        .run-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 5px 10px rgba(201, 24, 74, 0.4);
+        }
+
+        /* Terminal Output Section */
+        .output-section {
+            background: rgba(10, 10, 15, 0.6);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: 10px;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .output-title {
+            color: #ffb3c6;
+            font-size: 1.2em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .counter-badge {
+            background: rgba(255, 77, 109, 0.2);
+            color: #ffb3c6;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            border: 1px solid rgba(255, 77, 109, 0.3);
+        }
+
+        .output-content {
+            background: #000000;
+            border-radius: 12px;
+            padding: 20px;
+            height: 300px; /* Fixed height */
+            overflow-y: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 1.1em;
+            color: #a9a9a9;
+            box-shadow: inset 0 0 20px rgba(0,0,0,1);
+        }
+
+        /* Custom Scrollbar for Premium Feel */
+        .output-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        .output-content::-webkit-scrollbar-track {
+            background: #111;
+            border-radius: 10px;
+        }
+        .output-content::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 10px;
+        }
+        .output-content::-webkit-scrollbar-thumb:hover {
+            background: #ff4d6d;
+        }
+
+        .sorry-line {
+            padding: 6px 12px;
+            margin: 2px 0;
+            border-radius: 6px;
+            animation: fadeIn 0.3s ease;
+            transition: background 0.2s;
+        }
+
+        .sorry-line:nth-child(even) {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .sorry-line:hover {
+            background: rgba(255, 77, 109, 0.1);
+            color: #fff;
+        }
+
+        .heart-icon {
+            color: #ff4d6d;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.8);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reset-link {
+            color: #888;
+            font-size: 0.95em;
+            cursor: pointer;
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s;
+        }
+
+        .reset-link:hover {
+            color: #ff4d6d;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            color: #888;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .footer-note span {
+            color: #ffb3c6;
+        }
+
+        /* Mobile Responsive */
+        @media screen and (max-width: 768px) {
+            .container { padding: 25px; }
+            .apology-image { max-width: 180px; }
+            .image-caption { font-size: 1.2em; }
+            pre { font-size: 0.9em; padding: 15px; }
+            .run-btn { font-size: 1.2em; padding: 12px 20px; }
+            .output-header { flex-direction: column; gap: 15px; align-items: flex-start; }
+            .output-content { font-size: 0.95em; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-section">
+            <img 
+                class="apology-image" 
+                src="https://media.istockphoto.com/id/1426294898/vector/apologize-card-sad-fat-cat-with-pink-heart-inscription-im-sorry.jpg?s=612x612&w=0&k=20&c=nn9YqA6pcVWZzABBqN78qro2YUJx3A8OqNkRTcEJd4A=" 
+                alt="Sorry"
+            >
+            <div class="image-caption">
+                আমার পক্ষ থেকে আন্তরিক ক্ষমা প্রার্থনা
+            </div>
+        </div>
+
+        <div class="code-section">
+            <div class="code-header">
+                <div class="mac-dots">
+                    <span class="red"></span>
+                    <span class="yellow"></span>
+                    <span class="green"></span>
+                </div>
+                <div class="code-title">apology.c</div>
+            </div>
+            <pre>
+<span class="keyword">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="type">int</span> <span class="function">main</span>() {
+    <span class="type">int</span> i;
+    <span class="keyword">for</span>(i = <span class="number">1</span>; i <= <span class="number">1000</span>; i++) {
+        <span class="function">printf</span>(<span class="string">"%d. আমি দুঃখিত ❤️\n"</span>, i);
+    }
+    <span class="keyword">return</span> <span class="number">0</span>;
+}
+            </pre>
+        </div>
+
+        <button class="run-btn" id="runCodeBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Execute Code
+        </button>
+
+        <div class="output-section">
+            <div class="output-header">
+                <div class="output-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                    Terminal Output
+                </div>
+                <div id="counterDisplay" class="counter-badge">০ / ১০০০</div>
+            </div>
+            
+            <div class="output-content" id="outputDisplay">
+                <div style="color: #666; text-align: center; margin-top: 100px;">
+                    Waiting for execution...
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <div class="reset-link" id="resetBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-9.5l5.25 5.14"/></svg>
+                    Clear Terminal
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            প্রিয় <span>নিমিলিতা</span>, আমি সত্যিই খুব দুঃখিত। <br>এই ১০০০ বার "আমি দুঃখিত" শুধুমাত্র তোমার জন্য।
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const outputDiv = document.getElementById('outputDisplay');
+            const counterSpan = document.getElementById('counterDisplay');
+            const runBtn = document.getElementById('runCodeBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            let currentCount = 0;
+            const total = 1000;
+            let isRunning = false;
+            let timer = null;
+
+            function runCLoop() {
+                if (isRunning) return;
+                
+                if (currentCount >= total) {
+                    resetOutput();
+                }
+
+                isRunning = true;
+                runBtn.disabled = true;
+                runBtn.style.opacity = '0.5';
+                runBtn.style.cursor = 'wait';
+
+                if (currentCount === 0) {
+                    outputDiv.innerHTML = '';
+                }
+
+                const batchSize = 25; 
+                
+                function addBatch() {
+                    if (currentCount >= total) {
+                        finishExecution();
+                        return;
+                    }
+
+                    let remaining = total - currentCount;
+                    let thisBatch = Math.min(batchSize, remaining);
+
+                    for (let i = 0; i < thisBatch; i++) {
+                        currentCount++;
+                        const line = document.createElement('div');
+                        line.className = 'sorry-line';
+                        line.innerHTML = `<span style="color:#61afef;">[${currentCount}]</span>. আমি দুঃখিত <span class="heart-icon">❤️</span>`;
+                        outputDiv.appendChild(line);
+                    }
+
+                    counterSpan.innerText = `${currentCount} / ১০০০`;
+                    outputDiv.scrollTop = outputDiv.scrollHeight;
+
+                    if (currentCount < total) {
+                        timer = setTimeout(addBatch, 50); 
+                    } else {
+                        finishExecution();
+                    }
+                }
+
+                addBatch();
+            }
+
+            function finishExecution() {
+                isRunning = false;
+                runBtn.disabled = false;
+                runBtn.style.opacity = '1';
+                runBtn.style.cursor = 'pointer';
+                
+                const completeMsg = document.createElement('div');
+                completeMsg.className = 'sorry-line';
+                completeMsg.style.marginTop = '15px';
+                completeMsg.style.color = '#ffb3c6';
+                completeMsg.style.textAlign = 'center';
+                completeMsg.style.borderTop = '1px dashed #333';
+                completeMsg.style.paddingTop = '15px';
+                completeMsg.innerHTML = 'Process finished with exit code 0. <br><span style="color:#ff4d6d; font-weight:bold;">দয়া করে ক্ষমা করে দাও!</span>';
+                outputDiv.appendChild(completeMsg);
+                outputDiv.scrollTop = outputDiv.scrollHeight;
+            }
+
+            function resetOutput() {
+                if (timer) {
+                    clearTimeout(timer);
+                    timer = null;
+                }
+                
+                currentCount = 0;
+                isRunning = false;
+                runBtn.disabled = false;
+                runBtn.style.opacity = '1';
+                runBtn.style.cursor = 'pointer';
+                
+                outputDiv.innerHTML = '<div style="color: #666; text-align: center; margin-top: 100px;">Waiting for execution...</div>';
+                counterSpan.innerText = '০ / ১০০০';
+            }
+
+            runBtn.addEventListener('click', runCLoop);
+            resetBtn.addEventListener('click', resetOutput);
+        })();
+    </script>
+</body>
+</html>
